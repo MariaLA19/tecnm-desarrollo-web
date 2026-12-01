@@ -13,14 +13,14 @@
 
 **Resultado esperado:** Tu protección CSRF se verá así
 
-> VERIFICACIÓN DEL RESULTADO · 4 casos · app.py
->
-> ✅ El login emite una cookie HttpOnly y SameSite
-> ✅ El logout sin token se rechaza
-> ✅ El token CSRF se obtiene
-> ✅ El logout con token funciona
->
-> RESULTADO: 4/4 casos correctos. ¡Resultado logrado!
+VERIFICACIÓN DEL RESULTADO · 4 casos · app.py
+
+✅ El login emite una cookie HttpOnly y SameSite
+✅ El logout sin token se rechaza
+✅ El token CSRF se obtiene
+✅ El logout con token funciona
+
+RESULTADO: 4/4 casos correctos. ¡Resultado logrado!
 
 
 ## 2. Criterios de aceptación
@@ -49,31 +49,25 @@ Ayúdame a completar la Sesión 29. Dame el app.py completo, que POST /api/login
 ## 4. Decisiones de diseño
 
 - ¿Qué estructura elegiste y por qué?
-
-> Elegí un solo archivo app.py con un token CSRF generado una vez al arrancar la app con secrets.token_hex(16), porque así el mismo token que entrega GET /api/csrf es el que valida POST /api/logout.
+Elegí un solo archivo app.py con un token CSRF generado una vez al arrancar la app con secrets.token_hex(16), porque así el mismo token que entrega GET /api/csrf es el que valida POST /api/logout.
 
 - ¿Qué validaste en el borde de la API y qué dejaste a la lógica de negocio?
-
-> En el borde validé las credenciales en el login y el encabezado X-CSRF-Token en el logout. A la lógica de negocio dejé emitir la cookie, entregar el token y regresar 204 cuando el token es correcto.
+En el borde validé las credenciales en el login y el encabezado X-CSRF-Token en el logout. A la lógica de negocio dejé emitir la cookie, entregar el token y regresar 204 cuando el token es correcto.
 
 - ¿Qué cambiarías si mañana otro equipo consumiera tu API?
-
-> Si mañana otro equipo consumiera mi API, guardaría un token CSRF distinto por sesión en el servidor, lo rotaría después de cada logout, y agregaría SameSite=Lax junto con Secure en producción.
+Si mañana otro equipo consumiera mi API, guardaría un token CSRF distinto por sesión en el servidor, lo rotaría después de cada logout, y agregaría SameSite=Lax junto con Secure en producción.
 
 
 ## 5. Errores, hallazgos y correcciones
 
 - ¿Qué caso de la verificación falló primero?
-
-> Ninguno, la primera corrida ya salió en verde.
+Ninguno, la primera corrida ya salió en verde.
 
 - ¿Qué aprendiste al corregirlo?
-
-> Aprendí que la cookie demuestra quién eres, pero el token demuestra que la acción la pediste tú, y que HttpOnly evita que JavaScript lea la cookie, por eso el token se entrega en el cuerpo y se reenvía en un encabezado.
+Aprendí que la cookie demuestra quién eres, pero el token demuestra que la acción la pediste tú, y que HttpOnly evita que JavaScript lea la cookie, por eso el token se entrega en el cuerpo y se reenvía en un encabezado.
 
 - ¿Qué harías distinto la próxima vez?
-
-> La próxima vez probaría primero el logout sin token, para asegurar que la acción sensible realmente está bloqueada antes de probar que con token sí funciona.
+La próxima vez probaría primero el logout sin token, para asegurar que la acción sensible realmente está bloqueada antes de probar que con token sí funciona.
 
 
 ## 6. Evidencia
