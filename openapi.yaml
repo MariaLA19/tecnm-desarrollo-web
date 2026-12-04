@@ -1,0 +1,112 @@
+openapi: 3.0.0
+info:
+  title: API Veterinaria
+  version: 1.0.0
+  description: API para gestionar mascotas, usuarios, citas y adopciones
+servers:
+    - url: http://localhost:3000
+paths:
+  /:
+    get:
+      summary: Mensaje de bienvenida
+      responses:
+        '200':
+          description: OK
+  /mascotas:
+    get:
+      summary: Obtener mascotas
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Crear mascota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                especie:
+                  type: string
+                dueno:
+                  type: string
+      responses:
+        '201':
+          description: Creada
+        '400':
+          description: Datos faltantes
+  /usuarios:
+    get:
+      summary: Obtener usuarios
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Crear usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                email:
+                  type: string
+      responses:
+        '201':
+          description: Creado
+        '400':
+          description: Datos faltantes
+  /citas:
+    get:
+      summary: Obtener citas
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Crear cita
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mascota:
+                  type: string
+                fecha:
+                  type: string
+      responses:
+        '201':
+          description: Creada
+        '400':
+          description: Datos faltantes
+  /adopciones:
+    get:
+      summary: Obtener adopciones
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Crear adopción
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mascota:
+                  type: string
+                adoptante:
+                  type: string
+      responses:
+        '201':
+          description: Creada
+        '400':
+          description: Datos faltantes
