@@ -3,7 +3,7 @@
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)
 **Equipo:** Martha, Fernanda, Ismael
 **Dominio elegido:** Tablero -> Tarea
-**Repositorio:** https://github.com/joseantonio1234567891011/tecnm-desarrollo-web
+**Repositorio:** https://github.com/MariaLA19/tecnm-desarrollo-web/blob/main/proyecto_integrador/docs/00-propuesta.md
 **Fecha:** 06/12/2026
 
 > Entrega: **sesión 4**, antes de la clase. Extensión máxima: 2 páginas.
