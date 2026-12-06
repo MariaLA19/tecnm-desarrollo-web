@@ -1,137 +1,53 @@
-# Proyecto Integrador · [Nombre del proyecto]
+# Proyecto Integrador · Veterinaria "Huellitas"
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace al repositorio]  
-**Docente:** MCC. Iván Márquez Larios (`ijmarquezl`)
+Curso: Desarrollo de Aplicaciones Web (DAB-2201)
+Equipo: Martha, Fernanda, Ismael
+Dominio elegido: Mascota -> Cita
+Repositorio: https://github.com/MariaLA19/tecnm-desarrollo-web
+Docente: MCC. Iván Márquez Larios (ijmarquez1)
 
-> Guía oficial del proyecto: [`GUIA.md`](GUIA.md)
-
----
+Guía oficial del proyecto: GUIA.md
 
 ## 1. ¿Qué resuelve?
-
-[Explica en 3–5 líneas qué problema resuelve el producto y para quién. Sin tecnicismos innecesarios.]
+Huellitas ayuda a una veterinaria a organizar a sus mascotas y sus citas.
+Antes todo se anotaba en papel y se perdían las citas. Ahora se registra la mascota y se le agendan sus citas desde la API.
 
 ## 2. Alcance
+- Entidad principal: Mascota
+- Entidad hija: Cita
+- Relación 1:N: Una Mascota puede tener muchas Citas
 
-- Entidad principal: [nombre]
-- Entidad secundaria: [nombre]
-- Usuario: registro, login y rol `user`/`admin`
-- Interfaz: una SPA con login, lista, formulario y eliminar
-- Fuera de alcance: [lo que decidieron no hacer]
-
-## 3. Stack
-
-- Backend: [FastAPI / PHP 8]
-- Base de datos: [SQLite / PostgreSQL]
-- ORM / migraciones: [SQLAlchemy + Alembic / otro]
-- Frontend: HTML, CSS y JavaScript vanilla
-- Pruebas: [pytest + httpx / Postman + Newman]
-
-## 4. Cómo ejecutarlo
-
-### Variables de entorno
-
-Copia `.env.example` a `.env` y completa:
-
-```bash
-DATABASE_URL=sqlite:///proyecto.db
-SECRET_KEY=cambia-esta-clave
-ENTORNO=dev
-```
-
-### Instalación
-
-```bash
-python -m venv .venv
-source .venv/bin/activate       # En Windows: .venv\Scripts\activate
+## 3. Cómo arrancar
+cd proyecto_integrador
 pip install -r requirements.txt
-```
+uvicorn src.main:app --reload
+La API queda en: http://127.0.0.1:8000
 
-### Base de datos
+## 4. Rutas principales
+GET /health -> {"status":"ok"}
+GET /docs -> Swagger
+GET /openapi.json -> Contrato OpenAPI
+GET /api/mascotas -> Lista mascotas
+POST /api/mascotas -> Crea mascota (201)
+GET /api/mascotas/{id}/citas -> Lista citas de una mascota
+POST /api/mascotas/{id}/citas -> Crea cita (201)
+DELETE /api/citas/{id} -> Elimina cita (204)
+GET /api/citas/{id} -> Consulta cita
 
-```bash
-alembic upgrade head
-```
+En este hito se usa un usuario fijo (usuario_id = 1). La autenticación real llega en el Hito 2.
 
-### Servidor
+## 5. Cómo probar
+pytest proyecto_integrador/tests/test_hito1.py -v
 
-```bash
-uvicorn src.main:app --reload --port 8000
-```
+Son 8 pruebas HTTP en verde:
+1. Crear mascota válida -> 201
+2. Crear mascota inválida -> 422
+3. Listar mascotas -> 200
+4. Crear cita válida -> 201
+5. Crear cita en mascota inexistente -> 404
+6. Listar citas de la mascota -> 200
+7. Eliminar cita y consultarla -> 204 y luego 404
+8. Verbo no permitido -> 405
 
-Abre `http://127.0.0.1:8000/docs`.
-
-### Pruebas
-
-```bash
-pytest -q
-```
-
-## 5. Endpoints
-
-| Método | Ruta | Qué hace | Auth |
-| :--- | :--- | :--- | :---: |
-| POST | `/api/registro` | Crea un usuario | No |
-| POST | `/api/token` | Login y JWT | No |
-| GET | `/api/[padres]` | Lista los míos; admin ve todos | Sí |
-| POST | `/api/[padres]` | Crea un registro principal | Sí |
-| GET | `/api/[padres]/{id}/[hijos]` | Lista los hijos del padre | Sí |
-| POST | `/api/[padres]/{id}/[hijos]` | Crea un hijo | Sí |
-| GET | `/api/[hijos]/{id}` | Consulta un hijo | Sí |
-| DELETE | `/api/[hijos]/{id}` | Elimina (dueño o admin) | Sí |
-| GET | `/health` | Estado del servicio | No |
-
-> En el Hito 1 se usa un usuario fijo; desde el Hito 2, la columna **Auth** indica token real.
-
-Completa la tabla con tus rutas reales y el ejemplo de solicitud/respuesta.
-
-## 6. Demo
-
-- **URL local:** `http://127.0.0.1:8000`
-- **URL pública (opcional):** [enlace]
-- **Video de respaldo (opcional):** [enlace]
-- **Guion de 5 minutos:** salud → login → crear → listar → eliminar → error controlado → cierre.
-
-## 7. Hitos y etiquetas
-
-| Hito | Fecha | Tag | Estado |
-| :--- | :--- | :--- | :--- |
-| 1. Contrato y mock | Sesión 10 | `v0.1-hito1` | [ ] |
-| 2. Capas y seguridad | Sesión 20 | `v0.2-hito2` | [ ] |
-| 3. Persistencia y OWASP | Sesión 30 | `v0.3-hito3` | [ ] |
-| 4. Producto | Sesión 40 | `v1.0-final` | [ ] |
-
-## 8. Decisiones y evidencias
-
-- Decisiones por hito: [`docs/decisiones.md`](docs/decisiones.md) (plantilla)
-- Propuesta: [`docs/00-propuesta.md`](docs/00-propuesta.md)
-- Checkpoints: usa [`docs/checkpoint.md`](docs/checkpoint.md) y guarda cada uno como `docs/checkpoint-0X.md`.
-- Evidencias: [`docs/evidencias/`](docs/evidencias/)
-
-## 9. Equipo
-
-| Integrante | Rol principal | Commits | Contacto |
-| :--- | :--- | :---: | :--- |
-| [Nombre 1] | Backend y datos | [ ] | [ ] |
-| [Nombre 2] | Frontend y calidad | [ ] | [ ] |
-
-Acuerdo de equipo: [`docs/equipo.md`](docs/equipo.md).
-
-## 10. IA y autoría
-
-- [ ] El código fue comprendido y probado por ambos.
-- [ ] Las consultas a IA están documentadas en `docs/decisiones.md`.
-- [ ] No se copió código de otro equipo ni del docente sin citar.
-- [ ] No hay secretos ni datos personales en el repositorio.
-
-## 11. Checklist de entrega
-
-- [ ] `pytest` en verde.
-- [ ] `/docs` y `/health` responden.
-- [ ] README actualizado.
-- [ ] Tag del hito creado y empujado.
-- [ ] `docs/decisiones.md` con la página del hito.
-- [ ] Demo de 5 minutos ensayada.
+## Tag
+v0.1-hito1
