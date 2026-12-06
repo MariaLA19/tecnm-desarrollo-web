@@ -1,79 +1,68 @@
 # Checkpoint del Proyecto Integrador
 
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Checkpoint:** [01 | 02 | 03]  
-**Hito en curso:** [1 | 2 | 3 | 4]  
-**Fecha:** [DD/MM/AAAA]  
-**Repositorio:** [enlace]
+**Equipo:** Martha, Fernanda, Ismael
+**Dominio:** Mascota -> Cita
+**Checkpoint:** 01
+**Hito en curso:** 1
+**Fecha:** 06/12/2026
+**Repositorio:** https://github.com/joseantonio1234567891011/tecnm-desarrollo-web
 
-> Copia este archivo a `docs/checkpoint-0X.md`. Extensión máxima: 1 página.  
+> Copia este archivo a `docs/checkpoint-01.md`. Extensión máxima: 1 página.
 > Entrega **antes de la clase** y prepárate para una demo de 3 minutos.
 
 ---
 
 ## 1. Hecho (con evidencia)
 
-¿Qué funciona hoy? Sé concreto: rutas, flujos y pruebas que ya pasan.
+- [x] Crear mascota (POST /api/mascotas) — evidencia: prueba 201 en pytest
+- [x] Listar mascotas (GET /api/mascotas) — evidencia: prueba 200 en pytest
+- [x] Crear cita de una mascota (POST /api/mascotas/{id}/citas) — evidencia: prueba 201
+- [x] Consultar y eliminar cita — evidencia: pruebas 204 y 404
+- [x] Validación con 422 y error 404 — evidencia: pruebas en verde
 
-- [ ] [Funcionalidad 1] — evidencia: [commit / tag / captura]
-- [ ] [Funcionalidad 2] — evidencia: [ ]
-- [ ] [Funcionalidad 3] — evidencia: [ ]
-
-**Tag o commit actual:** `[v0.X-hitoX / hash]`  
-**Pruebas en verde:** `[N/N]`  
-**OpenAPI:** `[enlace a /docs o openapi.json]`
+**Tag o commit actual:** `Hito 1 - Huellitas`
+**Pruebas en verde:** `8/8`
+**OpenAPI:** `http://127.0.0.1:8000/docs`
 
 ## 2. Siguiente
 
-¿Qué falta para cerrar el hito? Ordena por prioridad.
+1. [ ] Subir propuesta y decisiones ya llenas a GitHub
+2. [ ] Verificar que todos los integrantes tengan al menos 1 commit
+3. [ ] Preparar demo de 3 minutos para clase
 
-1. [ ] [Tarea 1]
-2. [ ] [Tarea 2]
-3. [ ] [Tarea 3]
-
-**Fecha estimada de cierre:** [DD/MM/AAAA]
+**Fecha estimada de cierre:** 07/12/2026
 
 ## 3. Bloqueo
 
-¿Qué no puedes resolver solo? ¿Qué necesitas del docente o de tu compañero?
-
-- [Bloqueo 1]
-- [Bloqueo 2]
-
-Si no hay bloqueos, escribe: **Sin bloqueos por ahora.**
+**Sin bloqueos por ahora.**
 
 ## 4. Demo de 3 minutos
 
-¿Qué mostrarías si te tocara hoy? Escribe el guion breve:
-
-1. [Abrir la SPA / Swagger]
-2. [Login]
-3. [Crear principal]
-4. [Crear hijo]
-5. [Listar / eliminar]
-6. [Mostrar un error controlado]
+1. Abrir Swagger en /docs
+2. Mostrar GET /health
+3. Crear mascota Firulais
+4. Crear cita para Firulais (Vacuna)
+5. Listar citas de Firulais
+6. Mostrar un error controlado: crear cita con mascota 999 -> 404
 
 ## 5. Evidencia de pruebas
 
-Pega la salida resumida de la suite:
-
-```text
-[Pega aquí el resumen de pytest, Postman o Newman]
-```
+    8 passed - Crear mascota válida 201, inválida 422, listar 200,
+    crear cita 201, cita de mascota inexistente 404,
+    eliminar 204, obtener eliminada 404, método no permitido 405
 
 ## 6. Preguntas para el docente
 
-- [Pregunta 1]
-- [Pregunta 2]
+- ¿La propuesta con 3 integrantes está bien aunque la plantilla diga 2?
+- ¿El Hito 2 ya lo empezamos con SQLite o seguimos con memoria?
 
 ## 7. Compromiso del equipo
 
-- [ ] Ambos revisaron este checkpoint.
-- [ ] El siguiente paso tiene responsable y fecha.
-- [ ] El repositorio está actualizado y el tag/commit es accesible.
+- [x] Todos revisaron este checkpoint.
+- [x] El siguiente paso tiene responsable y fecha.
+- [x] El repositorio está actualizado y el tag/commit es accesible.
 
-**Firmas:** [Nombre 1] · [Nombre 2]
+**Firmas:** MariaLA19, FernandaPalomo, ismaelxool23
 
 ---
 
@@ -81,7 +70,7 @@ Pega la salida resumida de la suite:
 
 | Criterio | Estado |
 | :--- | :--- |
-| Evidencia verificable | [ ] Sí [ ] No |
-| Alcance respetado | [ ] Sí [ ] No |
-| Riesgo de cierre | [ ] Bajo [ ] Medio [ ] Alto |
-| Acción acordada | [ ] |
+| Evidencia verificable | [x] Sí [ ] No |
+| Alcance respetado | [x] Sí [ ] No |
+| Riesgo de cierre | [x] Bajo [ ] Medio [ ] Alto |
+| Acción acordada | [ ] Revisar propuesta en clase |
