@@ -30,3 +30,13 @@ def test_filtrar_tareas_por_estado():
 
 def test_error_tablero_no_existe():
     assert client.post("/api/tableros/999/tareas", json={"titulo": "x"}).status_code == 404
+
+def test_crear_tablero_invalido():
+    r = client.post("/api/tableros", json={"nombre": ""})
+    assert r.status_code == 422
+
+def test_eliminar_tarea():
+    t = client.post("/api/tableros", json={"nombre": "Borrar"}).json()
+    tarea = client.post(f"/api/tableros/{t['id']}/tareas", json={"titulo": "Borrarme"}).json()
+    assert client.delete(f"/api/tareas/{tarea['id']}").status_code == 204
+    assert client.delete(f"/api/tareas/{tarea['id']}").status_code == 404
