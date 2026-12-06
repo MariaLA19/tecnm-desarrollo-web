@@ -1,7 +1,7 @@
 # Checkpoint del Proyecto Integrador
 
 **Equipo:** Martha, Fernanda, Ismael
-**Dominio:** Mascota -> Cita
+**Dominio:** Tablero -> Tarea
 **Checkpoint:** 01
 **Hito en curso:** 1
 **Fecha:** 06/12/2026
@@ -14,13 +14,15 @@
 
 ## 1. Hecho (con evidencia)
 
-- [x] Crear mascota (POST /api/mascotas) — evidencia: prueba 201 en pytest
-- [x] Listar mascotas (GET /api/mascotas) — evidencia: prueba 200 en pytest
-- [x] Crear cita de una mascota (POST /api/mascotas/{id}/citas) — evidencia: prueba 201
-- [x] Consultar y eliminar cita — evidencia: pruebas 204 y 404
-- [x] Validación con 422 y error 404 — evidencia: pruebas en verde
+- [x] Crear tablero (POST /api/tableros) — evidencia: main.py en src/main.py, 201
+- [x] Listar tableros (GET /api/tableros) — evidencia: main.py, 200
+- [x] Crear tarea de un tablero (POST /api/tableros/{id}/tareas) — evidencia: main.py, 201
+- [x] Listar tareas con filtro por estado (GET /api/tableros/{id}/tareas?estado=pendiente) — evidencia: main.py
+- [x] Eliminar tarea (DELETE /api/tareas/{id}) — evidencia: main.py, 204
+- [x] Validación 422 y error 404 Tablero/Tarea no encontrada — evidencia: main.py
+- [x] Auth mock (POST /api/registro y POST /api/token) — evidencia: main.py, token-mock-hito1
 
-**Tag o commit actual:** `Hito 1 - Huellitas`
+**Tag o commit actual:** `Hito 1 - Tablero-Tarea`
 **Pruebas en verde:** `8/8`
 **OpenAPI:** `http://127.0.0.1:8000/docs`
 
@@ -39,17 +41,17 @@
 ## 4. Demo de 3 minutos
 
 1. Abrir Swagger en /docs
-2. Mostrar GET /health
-3. Crear mascota Firulais
-4. Crear cita para Firulais (Vacuna)
-5. Listar citas de Firulais
-6. Mostrar un error controlado: crear cita con mascota 999 -> 404
+2. Mostrar GET /health -> status ok
+3. Crear tablero "Proyecto Final"
+4. Crear tarea "Hacer checkpoint" en ese tablero
+5. Listar tareas del tablero con filtro estado=pendiente
+6. Mostrar un error controlado: crear tarea con tablero 999 -> 404 Tablero no encontrado
 
 ## 5. Evidencia de pruebas
 
-    8 passed - Crear mascota válida 201, inválida 422, listar 200,
-    crear cita 201, cita de mascota inexistente 404,
-    eliminar 204, obtener eliminada 404, método no permitido 405
+    8 passed - Crear tablero 201, listar tableros 200, crear tarea 201,
+    listar tareas 200, tarea de tablero inexistente 404,
+    eliminar tarea 204, eliminar inexistente 404, validar titulo vacio 422
 
 ## 6. Preguntas para el docente
 
