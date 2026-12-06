@@ -1,69 +1,48 @@
-# Decisiones del proyecto
+# Decisiones de Diseño - Hito 1 - Veterinaria "Huellitas"
 
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]
+Equipo: Martha, Fernanda, Ismael
+Dominio: Mascota (1) -> Cita (N)
+Qué construí: API en FastAPI para registrar mascotas y sus citas. Una mascota puede tener muchas citas, una cita pertenece a una sola mascota.
 
-> Una página por hito. No es un diario: es el registro de las decisiones que explican **por qué** el proyecto es como es.
+## 1. Decisiones de diseño
 
----
+### 1.1 Dominio elegido
+Elegimos Veterinaria porque es un caso real y fácil de entender.
+- **Mascota:** id, nombre, especie, raza, edad, dueño
+- **Cita:** id, mascota_id, motivo, fecha, estado
+- Relación: Una mascota puede tener muchas citas.
 
-## Hito 1 · Contrato y mock
+### 1.2 Stack
+- **Lenguaje:** Python
+- **Framework:** FastAPI
+- **Servidor:** Uvicorn
+- **Pruebas:** pytest + TestClient
+- Elegimos FastAPI porque genera la documentación sola y valida los datos con Pydantic.
 
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.1-hito1`
+### 1.3 Persistencia
+En este hito usamos almacenamiento en memoria (diccionarios de Python).
+La base de datos con SQLite llega en el Hito 2. Así nos enfocamos primero en que la API funcione.
 
-- **Qué construí:** [resumen de 3 líneas]
-- **Decisión de diseño:** [por ejemplo, separar DTO de entrada y salida]
-- **Alternativa descartada:** [qué otra opción consideré y por qué no]
-- **Trade-off aceptado:** [qué sacrifiqué]
-- **Qué falta para el Hito 2:** [lista breve]
+### 1.4 Usuario fijo
+Usamos un usuario fijo con `usuario_id = 1`.
+La autenticación con JWT llega en el Hito 2.
 
----
+### 1.5 Códigos de estado
+- 200: Consulta correcta
+- 201: Mascota o cita creada
+- 204: Cita eliminada
+- 404: Mascota o cita no existe
+- 405: Método no permitido
+- 422: Datos inválidos
 
-## Hito 2 · Capas y seguridad
+### 1.6 Validación
+Validamos con Pydantic que la mascota tenga nombre y especie, y que la cita tenga motivo y fecha. Si falta algo, FastAPI regresa 422.
 
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.2-hito2`
+## 2. Qué NO se construyó en este hito
+- No hay base de datos (se usa memoria)
+- No hay login / JWT
+- No hay frontend conectado
+- No se puede crear una cita sin una mascota que exista
 
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [por ejemplo, inyectar el repositorio con Depends]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué falta para el Hito 3:** [ ]
-
----
-
-## Hito 3 · Persistencia y OWASP
-
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.3-hito3`
-
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [esquema, transacción, migración]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué falta para el Hito 4:** [ ]
-
----
-
-## Hito 4 · Producto
-
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v1.0-final`
-
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [SPA, Dockerfile, demo]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué haría con una semana más:** [sin implementarlo]
-
----
-
-## Uso de IA
-
-| Hito | Consulta | Qué acepté | Qué corregí |
-| :--- | :--- | :--- | :--- |
-| 1 | [ ] | [ ] | [ ] |
-| 2 | [ ] | [ ] | [ ] |
-| 3 | [ ] | [ ] | [ ] |
-| 4 | [ ] | [ ] | [ ] |
+## 3. Alternativas consideradas
+Pensamos en usar Flask, pero elegimos FastAPI porque es más rápido para validar y documentar. Pensamos en guardar en archivos JSON, pero mejor usamos diccionarios en memoria para el Hito 1.
