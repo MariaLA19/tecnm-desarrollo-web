@@ -5,7 +5,7 @@
 **Checkpoint:** 01
 **Hito en curso:** 1
 **Fecha:** 06/12/2026
-**Repositorio:** https://github.com/joseantonio1234567891011/tecnm-desarrollo-web
+**Repositorio:** https://github.com/MariaLA19/tecnm-desarrollo-web/blob/main/proyecto_integrador/docs/00-propuesta.md
 
 > Copia este archivo a `docs/checkpoint-01.md`. Extensión máxima: 1 página.
 > Entrega **antes de la clase** y prepárate para una demo de 3 minutos.
