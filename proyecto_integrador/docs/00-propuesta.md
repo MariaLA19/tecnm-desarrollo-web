@@ -1,10 +1,10 @@
 # Propuesta del Proyecto Integrador
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace]  
-**Fecha:** [DD/MM/AAAA]
+**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)
+**Equipo:** Martha, Fernanda, Ismael
+**Dominio elegido:** Mascota -> Cita
+**Repositorio:** https://github.com/joseantonio1234567891011/tecnm-desarrollo-web
+**Fecha:** 06/12/2026
 
 > Entrega: **sesión 4**, antes de la clase. Extensión máxima: 2 páginas.
 
@@ -12,113 +12,119 @@
 
 ## 1. Problema y usuario
 
-[¿Qué problema resuelve? ¿Quién lo usaría? ¿Por qué es útil? 3–5 líneas.]
+En las veterinarias pequeñas las citas se anotan en libreta o WhatsApp y se pierden o se duplican. Nuestra app "Huellitas" permite registrar mascotas y agendar sus citas desde una API. La usaría el personal de la veterinaria y los dueños para llevar control de sus mascotas. Es útil porque evita citas perdidas y deja el historial de cada mascota en un solo lugar.
 
 ## 2. Entidades
 
-### Entidad principal: [nombre]
+### Entidad principal: Mascota
 
 | Campo | Tipo | Obligatorio | Regla |
 | :--- | :--- | :---: | :--- |
 | id | entero | sí | generado por el servidor |
-| [campo] | [tipo] | [sí/no] | [longitud, rango, etc.] |
+| nombre | texto | sí | 1-50 caracteres |
+| especie | texto | sí | perro, gato, otro |
+| raza | texto | no | 1-50 caracteres |
+| edad | entero | no | 0-30 años |
+| dueno | texto | sí | nombre del dueño |
 | usuario_id | entero | sí | dueño del registro |
 
-### Entidad secundaria: [nombre]
+### Entidad secundaria: Cita
 
 | Campo | Tipo | Obligatorio | Regla |
 | :--- | :--- | :---: | :--- |
 | id | entero | sí | generado por el servidor |
-| [padre]_id | entero | sí | llave foránea |
-| [campo] | [tipo] | [sí/no] | [regla] |
+| mascota_id | entero | sí | llave foránea |
+| motivo | texto | sí | 1-100 caracteres |
+| fecha | texto | sí | formato YYYY-MM-DD |
+| estado | texto | sí | pendiente, atendida, cancelada |
 
 ### Usuario
 
 | Campo | Tipo | Regla |
 | :--- | :--- | :--- |
 | id | entero | generado por el servidor |
-| usuario | texto | único, 3–30 caracteres |
+| usuario | texto | único, 3-30 caracteres |
 | password_hash | texto | nunca se devuelve |
 | rol | texto | `user` o `admin` |
 
-**Relación:** [Entidad principal] 1 → N [Entidad secundaria].
+**Relación:** Mascota 1 -> N Cita.
 
 ## 3. Endpoints
 
-Máximo 10. Marca con `*` los que existen desde el Hito 1.
-
 | # | Método | Ruta | Qué hace | Auth | Hito |
-| :---: | :--- | :--- | :--- | :---: | :---: |
+| :---: | :--- | :--- | :--- | :--- | :---: |
 | 1 | POST | `/api/registro` | Crea usuario | No | 2 |
 | 2 | POST | `/api/token` | Login y JWT | No | 2 |
-| 3 | GET | `/api/[padres]` | Lista los míos | Sí | 1* |
-| 4 | POST | `/api/[padres]` | Crea principal | Sí | 1* |
-| 5 | GET | `/api/[padres]/{id}/[hijos]` | Lista hijos | Sí | 1* |
-| 6 | POST | `/api/[padres]/{id}/[hijos]` | Crea hijo | Sí | 1* |
-| 7 | GET | `/api/[hijos]/{id}` | Consulta hijo | Sí | 1* |
-| 8 | DELETE | `/api/[hijos]/{id}` | Elimina hijo | Sí | 1* |
+| 3 | GET | `/api/mascotas` | Lista mis mascotas | Sí | 1* |
+| 4 | POST | `/api/mascotas` | Crea mascota | Sí | 1* |
+| 5 | GET | `/api/mascotas/{id}/citas` | Lista citas de una mascota | Sí | 1* |
+| 6 | POST | `/api/mascotas/{id}/citas` | Crea cita | Sí | 1* |
+| 7 | GET | `/api/citas/{id}` | Consulta cita | Sí | 1* |
+| 8 | DELETE | `/api/citas/{id}` | Elimina cita | Sí | 1* |
 | 9 | GET | `/health` | Estado | No | 1* |
-| 10 | [opcional] | [ruta] | [filtro o total] | Sí | 3 |
+| 10 | GET | `/api/mascotas?especie=perro` | Filtra por especie | Sí | 3 |
 
 > En el Hito 1 se usa un usuario fijo; la autenticación real llega en el Hito 2.
 
 ## 4. Reglas de negocio
 
-1. [Regla 1: por ejemplo, el estado solo puede ser pendiente, en_progreso o hecha.]
-2. [Regla 2: por ejemplo, no se permiten reservas solapadas.]
-3. [Regla 3: por ejemplo, el monto debe ser mayor que cero.]
-4. [Regla 4: solo el dueño o un admin puede modificar/eliminar.]
-5. [Regla 5: filtro o total calculado.]
+1. El estado de la cita solo puede ser pendiente, atendida o cancelada.
+2. No se puede crear una cita para una mascota que no existe (404).
+3. La edad de la mascota debe ser entre 0 y 30.
+4. Solo el dueño o un admin puede modificar/eliminar.
+5. Al eliminar una cita se regresa 204, y al buscarla después 404.
 
 ## 5. Casos de prueba del Hito 1
 
 | # | Caso | Entrada | Resultado esperado |
 | :---: | :--- | :--- | :--- |
-| 1 | Crear principal válido | [JSON] | 201 |
-| 2 | Crear principal inválido | [JSON] | 422 |
-| 3 | Listar principales | — | 200 |
-| 4 | Crear hijo válido | [JSON] | 201 |
-| 5 | Hijo de un padre inexistente | [id] | 404 |
-| 6 | Eliminar hijo | [id] | 204 |
-| 7 | Obtener hijo eliminado | [id] | 404 |
-| 8 | Método no permitido | [ruta] | 405 |
+| 1 | Crear mascota válida | {"nombre":"Firulais","especie":"perro"} | 201 |
+| 2 | Crear mascota inválida | {"especie":"perro"} sin nombre | 422 |
+| 3 | Listar mascotas | — | 200 |
+| 4 | Crear cita válida | {"motivo":"Vacuna","fecha":"2026-12-10"} | 201 |
+| 5 | Cita de mascota inexistente | id 999 | 404 |
+| 6 | Eliminar cita | id | 204 |
+| 7 | Obtener cita eliminada | id | 404 |
+| 8 | Método no permitido | PUT en /api/mascotas | 405 |
 
 ## 6. Riesgos y mitigación
 
 | Riesgo | Probabilidad | Impacto | Mitigación |
 | :--- | :---: | :---: | :--- |
-| [Riesgo 1] | [alta/media/baja] | [alto/medio/bajo] | [acción] |
-| [Riesgo 2] | [ ] | [ ] | [acción] |
-| [Riesgo 3] | [ ] | [ ] | [acción] |
+| Perder datos al reiniciar (memoria) | alta | medio | En Hito 2 pasamos a SQLite |
+| Confundir IDs de mascotas | media | medio | Validar que la mascota exista antes de crear cita |
+| Falta de tiempo | media | alto | Repartir tareas y hacer commits pequeños |
 
 ## 7. Plan por hito
 
 | Hito | Qué tendremos listo | Responsable principal |
 | :--- | :--- | :--- |
-| 1 | [Mock API, OpenAPI, pruebas] | [ ] |
-| 2 | [Capas, auth, RBAC] | [ ] |
-| 3 | [Persistencia, migración, OWASP] | [ ] |
-| 4 | [SPA, Dockerfile, demo] | [ ] |
+| 1 | Mock API, OpenAPI, pruebas | Ismael|
+| 2 | Capas, auth, RBAC | Fernanda |
+| 3 | Persistencia, migración, OWASP | Martha |
+| 4 | SPA, Dockerfile, demo | Fernanda|
 
 ## 8. Roles y compromiso
 
 | Integrante | Rol principal | Horas estimadas por semana | Commits por hito |
 | :--- | :--- | :---: | :---: |
-| [Nombre 1] | [Backend/datos] | [ ] | [ ] |
-| [Nombre 2] | [Frontend/calidad] | [ ] | [ ] |
+| Martha | Backend/datos | 5 | 2 |
+| Fernanda | Frontend/calidad | 5 | 2 |
+| Ismael | Backend / pruebas | 5 | 2 |
 
-- [ ] Ambos leyeron la guía oficial.
-- [ ] Ambos aceptan el alcance y las reglas.
-- [ ] Ambos se comprometen a tener al menos un commit por hito.
+- [x] Todos leyeron la guía oficial.
+- [x] Todos aceptan el alcance y las reglas.
+- [x] Todos se comprometen a tener al menos un commit por hito.
+
 
 ## 9. Declaración de alcance
 
 Confirmamos que el proyecto:
 
-- [ ] Usa **2 entidades de negocio + usuario**.
-- [ ] Tiene **8–10 endpoints**.
-- [ ] No incluye pagos, chat, tiempo real, IA, apps móviles ni APIs externas.
-- [ ] Usa el stack permitido.
-- [ ] No copia el dominio ni el código de los laboratorios.
+- [x] Usa **2 entidades de negocio + usuario**.
+- [x] Tiene **8-10 endpoints**.
+- [x] No incluye pagos, chat, tiempo real, IA, apps móviles ni APIs externas.
+- [x] Usa el stack permitido.
+- [x] No copia el dominio ni el código de los laboratorios.
 
-**Firmas:** [Nombre 1] · [Nombre 2]
+**Firmas:** MariaLA19, FernandaPalomo, ismaelxool23
