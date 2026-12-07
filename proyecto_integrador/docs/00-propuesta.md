@@ -125,3 +125,27 @@ Confirmamos que el proyecto:
 - [x] No copia el dominio ni el código de los laboratorios.
 
 **Firmas:** MariaLA19, FernandaPalomo, ismaelxool23
+
+Actualización Hito 2
+### Lo que se hizo en Hito 2
+- Auth real con JWT, ya no es token mock.
+- Solo el dueño o admin puede modificar/eliminar.
+- Código organizado por capas: rutas, servicios, repositorio.
+- Validación de estado y prioridad.
+- RBAC: rol `user` y `admin`.
+
+### Endpoints actualizados en Hito 2
+
+| Método | Ruta | Qué hace |
+| :--- | :--- | :--- |
+| POST | /api/registro | Crea usuario real |
+| POST | /api/token | Login real y entrega JWT |
+| GET | /api/tableros | Lista solo tableros del dueño |
+| POST | /api/tableros | Crea tablero |
+| GET | /api/tableros/{id}/tareas | Lista tareas con filtro por estado |
+| POST | /api/tableros/{id}/tareas | Crea tarea |
+| DELETE | /api/tareas/{id} | Elimina tarea si eres dueño o admin |
+
+### Estado actual
+- Hito 1: Mock API y pruebas.
+- Hito 2: Auth, capas y RBAC implementados.

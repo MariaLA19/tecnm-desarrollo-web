@@ -21,7 +21,7 @@ Elegimos Tablero -> Tarea porque es un caso real y fácil de entender.
 
 ### 1.3 Persistencia
 En este hito usamos almacenamiento en memoria (diccionarios de Python).
-La base de datos con SQLite llega en el Hito 2. Así nos enfocamos primero en que la API funcione.
+La base de datos con SQLite llega en el Hito 3. Así nos enfocamos primero en que la API funcione.
 
 ### 1.4 Usuario fijo
 Usamos un usuario fijo con `usuario_id = 1`.
@@ -49,3 +49,70 @@ En `GET /api/tableros/{id}/tareas` se puede filtrar por estado con `?estado=pend
 
 ## 3. Alternativas consideradas
 Pensamos en usar Flask, pero elegimos FastAPI porque es más rápido para validar y documentar. Pensamos en guardar en archivos JSON, pero mejor usamos diccionarios en memoria para el Hito 1.
+
+---
+
+# Decisiones de Diseño - Hito 2 - Capas y seguridad
+
+Equipo: Martha, Fernanda, Ismael
+Dominio: Tablero (1) -> Tarea (N)
+Fecha: 07/12/2026
+Tag: v0.2-hito2
+
+Qué construí: La misma API del Hito 1, ahora con capas separadas, registro/login con JWT y roles user/admin.
+
+## 1. Cómo separé las capas
+src/
+├── routers/ - Solo recibe HTTP y valida el contrato
+├── services/ - Reglas de negocio y permisos
+├── repositories/ - Acceso a datos, todavía en memoria
+├── models/ - Entidades internas Tablero y Tarea
+├── schemas/ - DTOs de entrada y salida con Pydantic
+└── core/ - Configuración, seguridad y dependencias
+- El router no sabe cómo se guardan los datos.
+- El repositorio no importa FastAPI.
+- El service es el que revisa si eres dueño o admin.
+
+## 2. Dónde vive la seguridad
+- Registro POST /api/registro: guarda password_hash con bcrypt, nunca devuelve la contraseña ni el hash.
+- Login POST /api/token: valida credenciales y emite JWT con sub, rol y exp.
+- Rutas protegidas: exigen Authorization: Bearer <token>.
+- Sin token o con token inválido / alterado: 401, no 403.
+- Otro usuario intentando borrar: 403.
+- user ve solo sus tableros. admin ve todos.
+
+## 3. Qué dependencia inyecté y por qué
+Inyecté get_repositorio() con Depends en los endpoints.
+¿Por qué? Para poder cambiar el repositorio en pruebas sin reescribir el endpoint. Así en los tests uso un repositorio en memoria limpio y en el futuro puedo cambiar a SQLite sin tocar el router.
+
+## 4. Roles y permisos
+- user: solo ve y usa sus propios tableros.
+- admin: ve todos los tableros y puede borrar tareas de otros.
+- Un user no puede crear tarea en tablero de otro, regresa 403.
+- El dueño puede borrar su tarea, y el admin puede borrar cualquiera. Otro user no puede, regresa 403.
+
+## 5. Códigos de estado
+- 200: Consulta correcta
+- 201: Usuario, tablero o tarea creada
+- 204: Tarea eliminada
+- 401: Sin token o token inválido
+- 403: No tienes permiso, no eres dueño ni admin
+- 404: Tablero o tarea no existe
+- 409: Usuario duplicado
+
+## 6. Qué NO se construyó en este hito
+- No hay base de datos real, todavía es en memoria. SQLite es del Hito 3.
+- No hay frontend conectado.
+- No hay OWASP completo, eso es del Hito 3.
+
+## 7. Alternativas consideradas
+Pensamos en poner toda la lógica en el router, pero la descartamos porque se mezcla todo y no se puede probar por partes. Por eso usamos services y repositories.
+
+## 8. Compensación aceptada
+Más archivos y más código, pero más ordenado y fácil de probar.
+
+## 9. Evidencia
+- pytest 10 aprobados en tests/test_hito2.py
+- Tag v0.2-hito2
+- Captura en docs/evidencias/hito2/pytest-hito2.png
+
