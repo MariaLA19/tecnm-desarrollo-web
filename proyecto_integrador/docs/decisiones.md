@@ -115,3 +115,4 @@ Más archivos y más código, pero más ordenado y fácil de probar.
 - pytest 10 aprobados en tests/test_hito2.py
 - Tag v0.2-hito2
 - Captura en docs/evidencias/hito2/pytest-hito2.png
+
