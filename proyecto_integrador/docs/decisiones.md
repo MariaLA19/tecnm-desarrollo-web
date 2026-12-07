@@ -49,3 +49,59 @@ En `GET /api/tableros/{id}/tareas` se puede filtrar por estado con `?estado=pend
 
 ## 3. Alternativas consideradas
 Pensamos en usar Flask, pero elegimos FastAPI porque es más rápido para validar y documentar. Pensamos en guardar en archivos JSON, pero mejor usamos diccionarios en memoria para el Hito 1.
+
+
+---
+
+# Decisiones de Diseño - Hito 2 - Capas y seguridad
+
+Equipo: Martha, Fernanda, Ismael
+Dominio: Tablero (1) -> Tarea (N)
+Fecha: 07/12/2026
+Tag: v0.2-hito2
+
+Qué construí: API con registro, login con JWT, crear tableros, crear tareas, cambiar estado y borrar con rol admin.
+
+## 1. Decisiones de diseño
+
+### 1.1 Capas
+Separamos en routers, services, repositories, schemas, models.
+- **Router:** solo recibe la petición.
+- **Service:** tiene la lógica, revisa permisos.
+- **Repository:** guarda los datos.
+- **Schema:** valida con Pydantic.
+- **Model:** es la forma de la tarea y el tablero.
+
+### 1.2 Seguridad con JWT
+- Registro en `/api/registro` guarda usuario con contraseña hasheada.
+- Login en `/api/token` regresa un `access_token`.
+- Sin token, las rutas de tableros y tareas regresan 401.
+- Usamos `Depends` para validar el token en cada ruta protegida.
+
+### 1.3 Roles y permisos
+- **user:** solo ve y usa sus propios tableros.
+- **admin:** ve todos los tableros y puede borrar tareas de otros.
+- Un `user` no puede crear tarea en tablero de otro, regresa 403.
+- Un `user` no puede borrar tarea, solo `admin` puede, si no regresa 403.
+
+### 1.4 Códigos de estado
+- 201: Usuario, tablero o tarea creada
+- 401: Sin token o token inválido
+- 403: No tienes permiso
+- 404: Tablero o tarea no existe
+
+## 2. Qué NO se construyó en este hito
+- No hay base de datos real, todavía es en memoria
+- No hay frontend conectado
+- No hay OWASP completo, eso es del Hito 3
+
+## 3. Alternativas consideradas
+Pensamos en poner toda la lógica en el router, pero la descartamos porque se mezcla todo y no se puede probar por partes. Por eso usamos services y repositories.
+
+## 4. Trade-off aceptado
+Más archivos y más código, pero más ordenado y fácil de probar.
+
+## 5. Evidencia
+- `pytest` 10 passed en `tests/test_hito2.py`
+- Tag `v0.2-hito2`
+- Captura en `docs/evidencias/hito2/pytest-hito2.png`
