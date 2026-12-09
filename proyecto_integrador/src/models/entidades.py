@@ -1,24 +1,29 @@
-from dataclasses import dataclass
+from sqlalchemy import Column, Integer, String, ForeignKey, Date
+from sqlalchemy.orm import relationship
+from src.core.database import Base
 
-@dataclass
-class Usuario:
-    usuario: str
-    password_hash: str
-    rol: str = "user"
+class Usuario(Base):
+    __tablename__ = "usuarios"
+    id = Column(Integer, primary_key=True)
+    usuario = Column(String, unique=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    rol = Column(String, default="user")
 
-@dataclass
-class Tablero:
-    id: int
-    nombre: str
-    descripcion: str = ""
-    owner: str = ""
+class Tablero(Base):
+    __tablename__ = "tableros"
+    id = Column(Integer, primary_key=True)
+    nombre = Column(String, nullable=False)
+    descripcion = Column(String, default="")
+    owner = Column(String, default="")
+    tareas = relationship("Tarea", back_populates="tablero", cascade="all, delete-orphan")
 
-@dataclass
-class Tarea:
-    id: int
-    tablero_id: int
-    titulo: str
-    estado: str = "pendiente"
-    prioridad: str = "media"
-    fecha_limite: str | None = None
-    owner: str = ""
+class Tarea(Base):
+    __tablename__ = "tareas"
+    id = Column(Integer, primary_key=True)
+    tablero_id = Column(Integer, ForeignKey("tableros.id"), nullable=False)
+    titulo = Column(String, nullable=False)
+    estado = Column(String, default="pendiente")
+    prioridad = Column(String, default="media")
+    fecha_limite = Column(Date, nullable=True)
+    owner = Column(String, default="")
+    tablero = relationship("Tablero", back_populates="tareas")
