@@ -1,0 +1,5 @@
+﻿.env
+proyecto.db
+__pycache__/
+*.pyc
+venv/
