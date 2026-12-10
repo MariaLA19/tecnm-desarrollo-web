@@ -116,7 +116,8 @@ Más archivos y más código, pero más ordenado y fácil de probar.
 - Tag v0.2-hito2
 - Captura en docs/evidencias/hito2/pytest-hito2.png
 
-- ## Hito 3 · Persistencia y OWASP
+
+## Hito 3 · Persistencia y OWASP
 
 **Fecha:** 09/12/2026
 **Tag:** `v0.3-hito3`
