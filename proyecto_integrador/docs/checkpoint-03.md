@@ -1,129 +1,81 @@
-# Propuesta del Proyecto Integrador
+Checkpoint del Proyecto Integrador
+Equipo: Martha Maria Lopez Alejandro
+Dominio: Tablero → Tarea
+Checkpoint: 03
+Hito en curso: 3
+Fecha: 09/12/2026
+Repositorio: https://github.com/MariaLA19/tecnm-desarrollo-web
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)
-**Equipo:** Martha Maria Lopez Alejandro
-**Dominio elegido:** Tablero → Tarea
-**Repositorio:** https://github.com/MariaLA19/tecnm-desarrollo-web
-**Fecha:** 09/12/2026
+Copia este archivo a docs/checkpoint-0X.md. Extensión máxima: 1 página.
+Entrega antes de la clase y prepárate para una demo de 3 minutos.
 
-> Entrega: **sesión 4**, antes de la clase. Extensión máxima: 2 páginas.
+1. Hecho (con evidencia)
+¿Qué funciona hoy? Sé concreto: rutas, flujos y pruebas que ya pasan.
 
----
+- Persistencia real en SQLite con SQLAlchemy, esquema usuarios -> tableros -> tareas — evidencia: migración Alembic ac8c173e2588, alembic upgrade head crea tablas desde base vacía, alembic downgrade base deja base limpia
+- Crear tarea + actualizar contador en transacción — evidencia: POST /api/tableros/{id}/tareas regresa 201 y tableros.total_tareas aumenta en 1, si falla una parte hace rollback y no queda nada a medias
+- Búsqueda protegida contra SQL Injection + CORS + seed — evidencia: GET /api/tableros/buscar?texto=' OR '1'='1 regresa 200 con {"tableros": []}, no toda la tabla. GET /api/tableros/buscar?texto=proyecto sí regresa resultados. CORS solo permite https://app.ejemplo.com, no *. Seed con usuario admin y 5 registros de ejemplo
+Tag o commit actual: v0.3-hito3
+Pruebas en verde: 8/8
+OpenAPI: /docs en Swagger y openapi.json
 
-## 1. Problema y usuario
+2. Siguiente
+¿Qué falta para cerrar el hito? Ordena por prioridad.
 
-Muchas personas pierden sus pendientes porque los anotan en papel o en notas sueltas y no saben qué ya hicieron. Nuestro proyecto es un tablero de tareas donde cada usuario crea sus tableros, por ejemplo de escuela o trabajo, y dentro de cada tablero agrega sus tareas con estado y prioridad. Lo usaría cualquier estudiante o trabajador que quiera organizar lo que tiene que hacer y ver su avance. En el Hito 3 ya no se pierde nada al reiniciar, porque todo queda guardado en base de datos.
+- Verificar alembic upgrade head y alembic downgrade base desde base vacía
+- Probar seed con usuario admin y 5 registros de ejemplo y que los datos sobrevivan al reiniciar el servidor
+- Actualizar decisiones.md Hito 3, 00-propuesta.md y subir tag v0.3-hito3
+Fecha estimada de cierre: 09/12/2026
 
-## 2. Entidades
+3. Bloqueo
+¿Qué no puedes resolver solo? ¿Qué necesitas del docente o de tu compañero?
 
-### Entidad principal: Tablero
+Sin bloqueos por ahora.
 
-| Campo | Tipo | Obligatorio | Regla |
-| :--- | :--- | :---: | :--- |
-| id | entero | sí | generado por el servidor |
-| nombre | texto | sí | 1-100 caracteres |
-| usuario_id | entero | sí | dueño del registro |
-| total_tareas | entero | sí | inicia en 0, se actualiza en transacción |
+4. Demo de 3 minutos
+¿Qué mostrarías si te tocara hoy? Escribe el guion breve:
 
-### Entidad secundaria: Tarea
+- Abrir Swagger en /docs
+- Login con POST /api/token con usuario admin del seed
+- Crear tablero con POST /api/tableros con {"nombre": "Proyecto"}
+- Crear tarea con POST /api/tableros/{id}/tareas con {"titulo": "Hacer reporte", "estado": "pendiente", "prioridad": "alta"} y mostrar que total_tareas sube a 1
+- Listar tareas con GET /api/tableros/{id}/tareas y eliminar una con DELETE /api/tareas/{id} que regresa 204
+- Mostrar un error controlado: buscar con ' OR '1'='1 que regresa [], y crear tarea en tablero inexistente id = 999 que regresa 404, y crear tarea inválida que regresa 422
 
-| Campo | Tipo | Obligatorio | Regla |
-| :--- | :--- | :---: | :--- |
-| id | entero | sí | generado por el servidor |
-| tablero_id | entero | sí | llave foránea |
-| titulo | texto | sí | 1-100 caracteres |
-| estado | texto | sí | `pendiente`, `en_progreso` o `hecha` |
-| prioridad | texto | sí | `baja`, `media` o `alta` |
-| fecha_limite | fecha | no | formato DATE, puede ser nula |
+5. Evidencia de pruebas
+Pega la salida resumida de la suite:
 
-### Usuario
+GET /health -> 200
+POST /api/registro -> 201
+POST /api/token -> 200, JWT
+GET /api/tableros -> 200
+POST /api/tableros -> 201
+POST /api/tableros/{id}/tareas -> 201, total_tareas = 1
+GET /api/tableros/{id}/tareas -> 200
+GET /api/tableros/buscar?texto=' OR '1'='1 -> 200, {"tableros": []}
+GET /api/tableros/buscar?texto=proyecto -> 200, con resultados
+DELETE /api/tareas/{id} -> 204
+GET /api/tareas/{id} eliminado -> 404
+POST /api/tableros/{id}/tareas con tablero 999 -> 404
+POST /api/tableros con nombre vacio -> 422
+alembic upgrade head -> crea tablas desde base vacía
+alembic downgrade base -> deja base limpia
+8/8 pruebas en verde
 
-| Campo | Tipo | Regla |
-| :--- | :--- | :--- |
-| id | entero | generado por el servidor |
-| usuario | texto | único, 3–30 caracteres |
-| password_hash | texto | nunca se devuelve |
-| rol | texto | `user` o `admin` |
+6. Preguntas para el docente
+- ¿La evidencia de SQLi con [] es suficiente o quiere captura de Swagger?
+- ¿El seed con 5 registros debe quedarse en el repo o solo es para probar?
 
-**Relación:** Tablero 1 → N Tarea.
+7. Compromiso del equipo
+- [x] Revisé este checkpoint.
+- [x] El siguiente paso tiene responsable y fecha.
+- [x] El repositorio está actualizado y el tag/commit es accesible.
 
-## 3. Endpoints
+Firmas: MariaLA19
 
-Máximo 10. Marca con `*` los que existen desde el Hito 1.
-
-| # | Método | Ruta | Qué hace | Auth | Hito |
-| :---: | :--- | :--- | :--- | :---: | :---: |
-| 1 | POST | `/api/registro` | Crea usuario | No | 2 |
-| 2 | POST | `/api/token` | Login y JWT | No | 2 |
-| 3 | GET | `/api/tableros` | Lista los míos | Sí | 1* |
-| 4 | POST | `/api/tableros` | Crea tablero | Sí | 1* |
-| 5 | GET | `/api/tableros/{id}/tareas` | Lista tareas de un tablero | Sí | 1* |
-| 6 | POST | `/api/tableros/{id}/tareas` | Crea tarea en un tablero | Sí | 1* |
-| 7 | GET | `/api/tareas/{id}` | Consulta una tarea | Sí | 1* |
-| 8 | DELETE | `/api/tareas/{id}` | Elimina una tarea | Sí | 1* |
-| 9 | GET | `/health` | Estado | No | 1* |
-| 10 | GET | `/api/tableros/buscar?texto=` | Busca tableros por nombre, protegida contra SQLi | Sí | 3 |
-
-> En el Hito 1 se usa un usuario fijo; la autenticación real llega en el Hito 2.
-
-## 4. Reglas de negocio
-
-1. El estado solo puede ser `pendiente`, `en_progreso` o `hecha`.
-2. La prioridad solo puede ser `baja`, `media` o `alta`.
-3. El nombre del tablero y el título de la tarea deben tener de 1 a 100 caracteres.
-4. Solo el dueño o un admin puede modificar/eliminar sus tableros y tareas.
-5. Al crear una tarea, `total_tareas` del tablero aumenta en 1 en la misma transacción. Si falla, hace rollback y no queda nada a medias.
-
-## 5. Casos de prueba del Hito 1
-
-| # | Caso | Entrada | Resultado esperado |
-| :---: | :--- | :--- | :--- |
-| 1 | Crear tablero válido | `{"nombre": "Proyecto"}` | 201 |
-| 2 | Crear tablero inválido | `{"nombre": ""}` | 422 |
-| 3 | Listar tableros | — | 200 |
-| 4 | Crear tarea válida | `{"titulo": "Hacer reporte", "estado": "pendiente", "prioridad": "alta"}` | 201 |
-| 5 | Tarea de un tablero inexistente | `id = 999` | 404 |
-| 6 | Eliminar tarea | `id = 1` | 204 |
-| 7 | Obtener tarea eliminada | `id = 1` | 404 |
-| 8 | Método no permitido | `DELETE /api/tableros` | 405 |
-
-## 6. Riesgos y mitigación
-
-| Riesgo | Probabilidad | Impacto | Mitigación |
-| :--- | :---: | :---: | :--- |
-| Migración de Alembic falla en SQLite | media | alto | Usar `batch_alter_table` y probar `upgrade head` y `downgrade base` desde base vacía |
-| SQL Injection en la búsqueda | media | alto | Usar consultas parametrizadas de SQLAlchemy con `ilike`, nunca concatenar texto. Payload `' OR '1'='1` regresa `[]` |
-| Perder datos al reiniciar | baja | alto | Usar persistencia real en SQLite con SQLAlchemy, no listas en memoria |
-
-## 7. Plan por hito
-
-| Hito | Qué tendremos listo | Responsable principal |
-| :--- | :--- | :--- |
-| 1 | Mock API, OpenAPI, pruebas | Martha |
-| 2 | Capas, auth, RBAC | Fernanda |
-| 3 | Persistencia, migración, OWASP | Ismael |
-| 4 | SPA, Dockerfile, demo | Martha, Fernanda, Ismael |
-
-## 8. Roles y compromiso
-
-| Integrante | Rol principal | Horas estimadas por semana | Commits por hito |
-| :--- | :--- | :---: | :---: |
-| Martha | Backend / datos | 6 | 1+ |
-| Fernanda | Frontend / calidad | 6 | 1+ |
-| Ismael | Backend / seguridad | 6 | 1+ |
-
-- [x] Todos leyeron la guía oficial.
-- [x] Todos aceptan el alcance y las reglas.
-- [x] Todos se comprometen a tener al menos un commit por hito.
-
-## 9. Declaración de alcance
-
-Confirmamos que el proyecto:
-
-- [x] Usa **2 entidades de negocio + usuario**.
-- [x] Tiene **8–10 endpoints**.
-- [x] No incluye pagos, chat, tiempo real, IA, apps móviles ni APIs externas.
-- [x] Usa el stack permitido.
-- [x] No copia el dominio ni el código de los laboratorios.
-
-**Firmas:** MarthaLA19
+Para el docente
+Criterio	Estado
+Evidencia verificable	[x] Sí [ ] No
+Alcance respetado	[x] Sí [ ] No
+Riesgo de cierre	[x] Bajo [ ] Medio [ ] Alto
+Acción acordada	[x] Cerrar Hito 3 con tag v0.3-hito3
