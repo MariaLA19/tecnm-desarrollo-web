@@ -1,3 +1,5 @@
+from fastapi.responses import FileResponse
+from pathlib import Path
 import os
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -39,7 +41,11 @@ def crear_usuarios():
 
 @app.get("/")
 def root():
-    return {"mensaje": "API Hito 4 funcionando"}
+    return FileResponse(Path(__file__).resolve().parent.parent / "frontend" / "index.html")
+
+@app.get("/app.js")
+def serve_js():
+    return FileResponse(Path(__file__).resolve().parent.parent / "frontend" / "app.js")
 
 @app.get("/health")
 def health():

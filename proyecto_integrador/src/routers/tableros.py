@@ -63,3 +63,14 @@ def crear_tarea(tablero_id: int, datos: TareaIn, db: Session = Depends(get_db), 
 @router.get("/tableros/{tablero_id}/tareas")
 def listar_tareas(tablero_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
     return db.query(Tarea).filter(Tarea.tablero_id == tablero_id, Tarea.owner == user["usuario"]).all()
+
+@router.delete("/tableros/{tablero_id}/tareas/{tarea_id}", status_code=204)
+def eliminar_tarea(tablero_id: int, tarea_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    tarea = db.query(Tarea).filter(Tarea.id == tarea_id, Tarea.tablero_id == tablero_id).first()
+    if not tarea:
+        raise HTTPException(status_code=404, detail="Tarea no encontrada")
+    if tarea.owner != user["usuario"]:
+        raise HTTPException(status_code=403, detail="No puedes eliminar tareas de otro usuario")
+    db.delete(tarea)
+    db.commit()
+    return None

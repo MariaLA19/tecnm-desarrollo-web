@@ -1,10 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>Biblioteca Full-Stack</title></head>
+<head>
+<meta charset="UTF-8">
+<title>Tableros - Hito 4</title>
+<style>
+body{font-family:Arial;max-width:800px;margin:20px auto;padding:0 15px}
+section{border:1px solid #ccc;padding:15px;margin:10px 0;border-radius:8px}
+input,select,button{padding:8px;margin:4px 0;width:100%;box-sizing:border-box}
+button{cursor:pointer;background:#2563eb;color:#fff;border:none;border-radius:6px}
+button.danger{background:#dc2626;width:auto}
+#mensaje{color:#b91c1c;font-weight:bold;min-height:20px}
+li{margin:6px 0}
+</style>
+</head>
 <body>
-  <h1>Biblioteca</h1>
-  <button id="btn-cargar">Cargar libros</button>
-  <ul id="lista"></ul>
-  <script src="app.js"></script>
+<h1>Tableros - Proyecto Integrador</h1>
+<p id="mensaje"></p>
+
+<section id="sec-login">
+<h2>Login</h2>
+<input id="usuario" placeholder="Usuario (ej: ana)">
+<input id="password" type="password" placeholder="Contraseña (ej: secreta)">
+<button id="btn-login">Iniciar sesión</button>
+<p>Prueba con: ana / secreta o admin / admin123</p>
+</section>
+
+<section id="sec-app" style="display:none">
+<p>Logueado como: <b id="quien"></b> <button id="btn-logout">Cerrar sesión</button></p>
+
+<h2>Crear tablero (principal)</h2>
+<input id="tab-nombre" placeholder="Nombre del tablero">
+<input id="tab-desc" placeholder="Descripción">
+<button id="btn-crear-tablero">Crear tablero</button>
+
+<h2>Mis tableros</h2>
+<ul id="lista-tableros"></ul>
+
+<h2>Tareas del tablero seleccionado</h2>
+<p id="tab-seleccionado">Ninguno seleccionado</p>
+<input id="tarea-titulo" placeholder="Título de la tarea">
+<button id="btn-crear-tarea">Crear tarea</button>
+<ul id="lista-tareas"></ul>
+</section>
+
+<script src="app.js"></script>
 </body>
 </html>
