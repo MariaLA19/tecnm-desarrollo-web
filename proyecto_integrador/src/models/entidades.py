@@ -8,7 +8,6 @@ class Usuario(Base):
     usuario = Column(String, unique=True, index=True, nullable=False)
     password_hash = Column(String, nullable=False)
     rol = Column(String, default="user")
-
     tableros = relationship("Tablero", back_populates="usuario")
 
 class Tablero(Base):
@@ -17,7 +16,6 @@ class Tablero(Base):
     nombre = Column(String, nullable=False)
     usuario_id = Column(Integer, ForeignKey("usuarios.id"))
     total_tareas = Column(Integer, default=0)
-
     usuario = relationship("Usuario", back_populates="tableros")
     tareas = relationship("Tarea", back_populates="tablero", cascade="all, delete-orphan")
 
@@ -29,5 +27,4 @@ class Tarea(Base):
     estado = Column(String, default="pendiente")
     prioridad = Column(String, default="media")
     fecha_limite = Column(Date, nullable=True)
-
     tablero = relationship("Tablero", back_populates="tareas")

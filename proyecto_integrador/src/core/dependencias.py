@@ -1,6 +1,12 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
 from src.core.seguridad import decodificar_token
+from src.core.database import get_db
+from src.repositories.repositorio import Repositorio
+
+def get_repositorio(db: Session = Depends(get_db)):
+    return Repositorio(db)
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
 
