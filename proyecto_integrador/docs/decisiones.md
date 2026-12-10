@@ -116,3 +116,14 @@ Más archivos y más código, pero más ordenado y fácil de probar.
 - Tag v0.2-hito2
 - Captura en docs/evidencias/hito2/pytest-hito2.png
 
+- ## Hito 3 · Persistencia y OWASP
+
+**Fecha:** 09/12/2026
+**Tag:** `v0.3-hito3`
+
+- **Qué construí:** API en FastAPI con persistencia real en SQLite con SQLAlchemy. Esquema usuarios -> tableros -> tareas. Migración Alembic `ac8c173e2588` que crea el esquema y se puede revertir con `downgrade base`. Los datos ya sobreviven al reinicio del servidor.
+- **Decisión de diseño:** Esquema Tablero -> Tarea. `tableros.usuario_id` es FK a `usuarios.id`. `tareas.tablero_id` es FK a `tableros.id`. Operación transaccional: crear una tarea y actualizar `tableros.total_tareas` en la misma transacción, si falla una parte hace rollback y no queda nada a medias. Migración con `batch_alter_table` porque SQLite no permite borrar columnas ni agregar llaves foráneas con ALTER normal. La búsqueda usa consultas parametrizadas de SQLAlchemy con `ilike`, por eso `' OR '1'='1` se trata como texto y regresa `[]`. CORS con lista blanca, solo `https://app.ejemplo.com`, no se usa `*`.
+- **Alternativa descartada:** Usar `create_all()` en el arranque y listas en memoria. Se descartó porque no es versionado y no se puede revertir.
+- **Trade-off aceptado:** Usar SQLite en lugar de PostgreSQL, más simple para desarrollo, pero menos apto para producción.
+- **Qué falta para el Hito 4:** SPA, Dockerfile y demo final.
+
