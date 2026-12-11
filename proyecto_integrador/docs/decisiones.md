@@ -130,3 +130,9 @@ Más archivos y más código, pero más ordenado y fácil de probar.
 - **Qué falta para el Hito 4:** SPA, Dockerfile y demo final.
 - **Doce pruebas en verde:** 1 Crear tablero 201 y fila en base, 2 Listar tableros 200, 3 Crear tarea bajo tablero 201, 4 Padre inexistente 404, 5 Hijo inválido 422, 6 Eliminar hijo 204, 7 Consultar eliminado 404, 8 Persistencia tras reinicio 200 con el dato, 9 Búsqueda normal 200 con resultados, 10 Payload SQLi 200 sin toda la tabla, 11 Rollback de operación compuesta sin cambios parciales, 12 CORS permitido y rechazado, cabecera solo en origen válido. Total: 12/12.
 
+---
+# Hito 4 - Producto y demo final - 11/12/2026 - Tag v1.0-final
+Autora: Martha Maria Lopez Alejandro
+Que aprendi: usar sessionStorage no localStorage, fetch con await response.json(), manejo visible de 401, 403 y 422. 401 es sin token, 403 es con token pero sin permiso.
+Problema de despliegue: Dockerfile corria como root y podia copiar .env. Lo corregi con appuser, USER appuser y .dockerignore. .env.example le faltaba PORT y ENTORNO=dev.
+Que haria con una semana mas: desplegar en Render, paginacion en SPA y pruebas E2E con Playwright.
